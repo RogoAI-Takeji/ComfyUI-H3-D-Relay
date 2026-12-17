@@ -1,0 +1,1318 @@
+{
+  "id": "9027c17a-c7d0-4f55-8f45-207e5d3040dd",
+  "revision": 0,
+  "last_node_id": 72,
+  "last_link_id": 24,
+  "nodes": [
+    {
+      "id": 30,
+      "type": "LoadImage",
+      "pos": [
+        50,
+        100
+      ],
+      "size": [
+        500,
+        425
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "01   /   入力画像   •   Your image",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "your_cafe.png",
+        "image"
+      ],
+      "color": "#21504d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        50,
+        630
+      ],
+      "size": [
+        500,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "P   /   Diffusion Model",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "P_h3_image\\p-h3-image_w4a8.safetensors",
+        "default"
+      ],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        50,
+        810
+      ],
+      "size": [
+        500,
+        116
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "P   /   Text Encoder",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "P_h3_image\\p-h3-image_text_encoder_w4a8.safetensors",
+        "minimax",
+        "default"
+      ],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        50,
+        1010
+      ],
+      "size": [
+        500,
+        76
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3,
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "P   /   VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "P_h3_image\\p-h3-image_vae_bf16.safetensors"
+      ],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 4,
+      "type": "RogoPH3Edit",
+      "pos": [
+        650,
+        115
+      ],
+      "size": [
+        500,
+        390
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            11
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "02   /   P-Image Edit    •    1536 × 864",
+      "properties": {
+        "Node name for S&R": "RogoPH3Edit"
+      },
+      "widgets_values": [
+        "Edit <Picture 1>. Replace the entire turtleneck with a plain red crew neck cable knit sweater. A narrow round red ribbed edge lies flat at the base of her short neck just below the chin. No white undershirt. Relaxed slightly raised shoulders. Preserve the exact same 13 to 14 year old girl's face, smiling mouth, clear skin under both eyes, cyan headphones, hair, pose, framing, style, cocoa and winter harbor cafe background. No text."
+      ],
+      "color": "#21504d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 10,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        650,
+        650
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "P   /   Sigma Shift",
+      "properties": {
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "widgets_values": [
+        1,
+        1
+      ],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 11,
+      "type": "RandomNoise",
+      "pos": [
+        1280,
+        105
+      ],
+      "size": [
+        340,
+        94
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "P   /   Seed 3217   •   fixed",
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        3217,
+        "fixed"
+      ],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 12,
+      "type": "BasicGuider",
+      "pos": [
+        1280,
+        272
+      ],
+      "size": [
+        340,
+        95
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "P   /   Basic Guider",
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": [],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 13,
+      "type": "KSamplerSelect",
+      "pos": [
+        1280,
+        445
+      ],
+      "size": [
+        340,
+        75
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "P   /   Euler",
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 14,
+      "type": "ManualSigmas",
+      "pos": [
+        1280,
+        610
+      ],
+      "size": [
+        340,
+        142
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            10
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "P   /   8 steps",
+      "properties": {
+        "Node name for S&R": "ManualSigmas"
+      },
+      "widgets_values": [
+        "1, 0.984753, 0.967905, 0.951688, 0.925372, 0.881923, 0.810083, 0.528718, 0"
+      ],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 7,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1725,
+        280
+      ],
+      "size": [
+        310,
+        150
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 7
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 8
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 9
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 10
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            12
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "P   /   Sampler",
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 8,
+      "type": "VAEDecode",
+      "pos": [
+        2150,
+        300
+      ],
+      "size": [
+        315,
+        86
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 12
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14,
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "03   /   Decode   •   IMAGE",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [
+        2610,
+        110
+      ],
+      "size": [
+        540,
+        430
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "PNG   /   output/H3_D",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "H3_D/P_Image"
+      ],
+      "color": "#283e54",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 20,
+      "type": "UNETLoader",
+      "pos": [
+        1540,
+        860
+      ],
+      "size": [
+        580,
+        85
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "H3   /   FL2VA   •   INT8",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax\\minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "color": "#503b2d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 22,
+      "type": "CLIPLoader",
+      "pos": [
+        1540,
+        1020
+      ],
+      "size": [
+        580,
+        118
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            17
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "H3   /   Text Encoder",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_image\\qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "color": "#503b2d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 21,
+      "type": "VAELoader",
+      "pos": [
+        1540,
+        1220
+      ],
+      "size": [
+        580,
+        75
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "H3   /   VIDEO VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax\\minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "color": "#503b2d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 41,
+      "type": "RogoH3DStart",
+      "pos": [
+        2290,
+        835
+      ],
+      "size": [
+        553,
+        530
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 16
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 17
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relay",
+          "type": "H3_D_RELAY_V1",
+          "links": [
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "04   /   H3 D Start   •   1024 × 576",
+      "properties": {
+        "Node name for S&R": "RogoH3DStart"
+      },
+      "widgets_values": [
+        "summary: One continuous, locked camera shot of Naru by the cafe window.\n\ndetailed_description: Preserve the initial composition, her exact youthful stylized face, mouth shape, clear cheeks, black curls, turquoise headphones and red winter knit. Naru, a 13 to 14 year old cartoon girl, looks at us with the same friendly smile. She breathes softly, blinks naturally once and gives a tiny nod of acknowledgment, returning to her initial posture and smile. Her hands stay still and the cup remains on the table. The cozy winter harbor and distant Ferris wheel outside the window remain steady. Constant soft illumination and clear air throughout. No speech, no particles, no cuts, no camera movement.\n\naudio: quiet room tone.",
+        4201,
+        "fixed",
+        12,
+        6
+      ],
+      "color": "#21504d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 50,
+      "type": "RogoH3DSave",
+      "pos": [
+        4520,
+        855
+      ],
+      "size": [
+        340,
+        78
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "relay",
+          "type": "H3_D_RELAY_V1",
+          "link": 19
+        }
+      ],
+      "outputs": [],
+      "title": "06   /   H3 D Save   •   MP4",
+      "properties": {
+        "Node name for S&R": "RogoH3DSave"
+      },
+      "widgets_values": [],
+      "color": "#503b2d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 42,
+      "type": "RogoH3DNext",
+      "pos": [
+        2950,
+        855
+      ],
+      "size": [
+        258,
+        130
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "previous",
+          "type": "H3_D_RELAY_V1",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relay",
+          "type": "H3_D_RELAY_V1",
+          "links": [
+            21
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "D 02    /    05 – 10 s",
+      "properties": {
+        "Node name for S&R": "RogoH3DNext"
+      },
+      "widgets_values": [
+        2,
+        4202,
+        "fixed"
+      ],
+      "color": "#503b2d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 43,
+      "type": "RogoH3DNext",
+      "pos": [
+        3260,
+        855
+      ],
+      "size": [
+        258,
+        130
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "previous",
+          "type": "H3_D_RELAY_V1",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relay",
+          "type": "H3_D_RELAY_V1",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "D 03    /    10 – 15 s",
+      "properties": {
+        "Node name for S&R": "RogoH3DNext"
+      },
+      "widgets_values": [
+        3,
+        4203,
+        "fixed"
+      ],
+      "color": "#503b2d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 44,
+      "type": "RogoH3DNext",
+      "pos": [
+        3570,
+        855
+      ],
+      "size": [
+        258,
+        130
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "previous",
+          "type": "H3_D_RELAY_V1",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relay",
+          "type": "H3_D_RELAY_V1",
+          "links": [
+            23
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "D 04    /    15 – 20 s",
+      "properties": {
+        "Node name for S&R": "RogoH3DNext"
+      },
+      "widgets_values": [
+        4,
+        4204,
+        "fixed"
+      ],
+      "color": "#503b2d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 45,
+      "type": "RogoH3DNext",
+      "pos": [
+        3880,
+        855
+      ],
+      "size": [
+        258,
+        130
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "previous",
+          "type": "H3_D_RELAY_V1",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relay",
+          "type": "H3_D_RELAY_V1",
+          "links": [
+            24
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "D 05    /    20 – 25 s",
+      "properties": {
+        "Node name for S&R": "RogoH3DNext"
+      },
+      "widgets_values": [
+        5,
+        4205,
+        "fixed"
+      ],
+      "color": "#503b2d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 46,
+      "type": "RogoH3DNext",
+      "pos": [
+        4190,
+        855
+      ],
+      "size": [
+        258,
+        130
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "previous",
+          "type": "H3_D_RELAY_V1",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "relay",
+          "type": "H3_D_RELAY_V1",
+          "links": [
+            19
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "D 06    /    25 – 30 s",
+      "properties": {
+        "Node name for S&R": "RogoH3DNext"
+      },
+      "widgets_values": [
+        6,
+        4206,
+        "fixed"
+      ],
+      "color": "#503b2d",
+      "bgcolor": "#172934"
+    },
+    {
+      "id": 71,
+      "type": "Note",
+      "pos": [
+        660,
+        930
+      ],
+      "size": [
+        740,
+        310
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "01   Load Image でご自身の16:9画像を選択。\n02   instruction に服などの変更点を入力。先頭の Edit <Picture 1>. は残します。\n03   P-Image の出力は PNG 保存と H3 の開始画像へ分岐。\n04   motion を編集。segments = 1 で5秒、6 で30秒。\n05   つなぎは自動。各 segment 番号は変更しません。\n06   実行後は output/H3_D を確認。映像のみ。"
+      ],
+      "title": "START HERE   /   使い方",
+      "color": "#45402d",
+      "bgcolor": "#292822"
+    },
+    {
+      "id": 72,
+      "type": "Note",
+      "pos": [
+        2990,
+        1180
+      ],
+      "size": [
+        1040,
+        215
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "124コマ生成 → 先頭120コマを採用。\n次の区間には末尾の動画LATENTを渡し、最初の位置を固定。\n初期画像の参照と直前2位置も再利用します。\nシード 4201〜4206、12 steps、CFG 1、Euler / simple。"
+      ],
+      "title": "D    /    5 s × 6    •    24 fps",
+      "color": "#45402d",
+      "bgcolor": "#292822"
+    }
+  ],
+  "links": [
+    [
+      1,
+      30,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      2,
+      "VAE"
+    ],
+    [
+      4,
+      1,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      10,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      4,
+      0,
+      12,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      11,
+      0,
+      7,
+      0,
+      "NOISE"
+    ],
+    [
+      8,
+      12,
+      0,
+      7,
+      1,
+      "GUIDER"
+    ],
+    [
+      9,
+      13,
+      0,
+      7,
+      2,
+      "SAMPLER"
+    ],
+    [
+      10,
+      14,
+      0,
+      7,
+      3,
+      "SIGMAS"
+    ],
+    [
+      11,
+      4,
+      1,
+      7,
+      4,
+      "LATENT"
+    ],
+    [
+      12,
+      7,
+      0,
+      8,
+      0,
+      "LATENT"
+    ],
+    [
+      13,
+      3,
+      0,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      14,
+      8,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      15,
+      8,
+      0,
+      41,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      20,
+      0,
+      41,
+      1,
+      "MODEL"
+    ],
+    [
+      17,
+      22,
+      0,
+      41,
+      2,
+      "CLIP"
+    ],
+    [
+      18,
+      21,
+      0,
+      41,
+      3,
+      "VAE"
+    ],
+    [
+      19,
+      46,
+      0,
+      50,
+      0,
+      "H3_D_RELAY_V1"
+    ],
+    [
+      20,
+      41,
+      0,
+      42,
+      0,
+      "H3_D_RELAY_V1"
+    ],
+    [
+      21,
+      42,
+      0,
+      43,
+      0,
+      "H3_D_RELAY_V1"
+    ],
+    [
+      22,
+      43,
+      0,
+      44,
+      0,
+      "H3_D_RELAY_V1"
+    ],
+    [
+      23,
+      44,
+      0,
+      45,
+      0,
+      "H3_D_RELAY_V1"
+    ],
+    [
+      24,
+      45,
+      0,
+      46,
+      0,
+      "H3_D_RELAY_V1"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01     INPUT    /    P-Image models",
+      "bounding": [
+        0,
+        -20,
+        596,
+        1160
+      ],
+      "color": "#477e98",
+      "font_size": 30,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02     EDIT    /    P-Image",
+      "bounding": [
+        610,
+        -20,
+        1470,
+        840
+      ],
+      "color": "#477e98",
+      "font_size": 30,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03     IMAGE    /    PNG",
+      "bounding": [
+        2100,
+        -20,
+        1100,
+        620
+      ],
+      "color": "#518977",
+      "font_size": 30,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "H3    /    Video models",
+      "bounding": [
+        1490,
+        730,
+        680,
+        630
+      ],
+      "color": "#986b48",
+      "font_size": 30,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "04     START    /    First frame",
+      "bounding": [
+        2210,
+        705,
+        684,
+        740
+      ],
+      "color": "#986b48",
+      "font_size": 30,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "05     LATENT    /    D × 5",
+      "bounding": [
+        2910,
+        715,
+        1550,
+        355
+      ],
+      "color": "#4b897e",
+      "font_size": 30,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "06     SAVE    /    24 fps",
+      "bounding": [
+        4480,
+        715,
+        420,
+        355
+      ],
+      "color": "#4b897e",
+      "font_size": 30,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.32,
+      "offset": [
+        120,
+        370
+      ]
+    }
+  },
+  "version": 0.4
+}

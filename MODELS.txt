@@ -1,0 +1,14 @@
+ComfyUI/models/ から見た相対パス一覧
+
+P-Image   画像用
+diffusion_models/P_h3_image/p-h3-image_w4a8.safetensors
+text_encoders/P_h3_image/p-h3-image_text_encoder_w4a8.safetensors
+vae/P_h3_image/p-h3-image_vae_bf16.safetensors
+
+MiniMax H3 FL2VA   動画用
+diffusion_models/minimax/minimax_h3_fl2va_pruned_int8_convrot.safetensors
+text_encoders/minimax_h3_image/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors
+vae/minimax/minimax_h3_video_vae_fp16.safetensors
+
+上記は検証機での配置です。ご自身の環境で名前や階層が異なる場合は各ローダーから選択してください。
+モデルの重みはこのパッケージに含まれません。
